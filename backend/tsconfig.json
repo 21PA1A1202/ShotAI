@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "outDir": "./dist",
+    "sourceMap": true,   // this is crucial for breakpoints in .ts
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true
+  }
+}

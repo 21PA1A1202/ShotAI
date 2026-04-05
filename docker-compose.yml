@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - '5173:5173'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - '3001:3001'
+      - '9229:9229'
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run dev
+  
+  python:
+    build: ./python_service
+    ports:
+      - '5000:5000'
+    volumes:
+      - ./python_service:/app
